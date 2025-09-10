@@ -1,40 +1,4 @@
-<?php
-session_start();
-$mensagem = '';
 
-// Processa o POST e redireciona de volta para este mesmo arquivo (PRG)
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    include_once 'config.php';
-    $conexao->set_charset('utf8mb4');
-
-    $nome     = $_POST['nome']     ?? '';
-    $email    = $_POST['email']    ?? '';
-    $telefone = $_POST['telefone'] ?? '';
-    $servico  = $_POST['servico']  ?? '';
-    $detalhes = $_POST['detalhes'] ?? '';
-
-    $sql  = "INSERT INTO `formulario-lineup` (nome, email, telefone, servico, detalhes)
-             VALUES (?, ?, ?, ?, ?)";
-    $stmt = $conexao->prepare($sql);
-    $stmt->bind_param("sssss", $nome, $email, $telefone, $servico, $detalhes);
-
-    if ($stmt->execute()) {
-        $_SESSION['mensagem'] = "<p class='sucesso'> Formulário enviado com sucesso!</p>";
-    } else {
-        $_SESSION['mensagem'] = "<p class='erro'>❌ Ocorreu um erro ao enviar, tente novamente.</p>";
-    }
-
-    // Redireciona para este mesmo arquivo + âncora
-    header("Location: " . $_SERVER['PHP_SELF'] . "#orcamento");
-    exit;
-}
-
-// Recupera mensagem (uma vez só)
-if (isset($_SESSION['mensagem'])) {
-    $mensagem = $_SESSION['mensagem'];
-    unset($_SESSION['mensagem']);
-}
-?>
 
 
 <!DOCTYPE html>
