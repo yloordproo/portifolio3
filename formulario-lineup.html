@@ -1,0 +1,300 @@
+<?php
+session_start();
+$mensagem = '';
+
+// Processa o POST e redireciona de volta para este mesmo arquivo (PRG)
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    include_once 'config.php';
+    $conexao->set_charset('utf8mb4');
+
+    $nome     = $_POST['nome']     ?? '';
+    $email    = $_POST['email']    ?? '';
+    $telefone = $_POST['telefone'] ?? '';
+    $servico  = $_POST['servico']  ?? '';
+    $detalhes = $_POST['detalhes'] ?? '';
+
+    $sql  = "INSERT INTO `formulario-lineup` (nome, email, telefone, servico, detalhes)
+             VALUES (?, ?, ?, ?, ?)";
+    $stmt = $conexao->prepare($sql);
+    $stmt->bind_param("sssss", $nome, $email, $telefone, $servico, $detalhes);
+
+    if ($stmt->execute()) {
+        $_SESSION['mensagem'] = "<p class='sucesso'> Formulário enviado com sucesso!</p>";
+    } else {
+        $_SESSION['mensagem'] = "<p class='erro'>❌ Ocorreu um erro ao enviar, tente novamente.</p>";
+    }
+
+    // Redireciona para este mesmo arquivo + âncora
+    header("Location: " . $_SERVER['PHP_SELF'] . "#orcamento");
+    exit;
+}
+
+// Recupera mensagem (uma vez só)
+if (isset($_SESSION['mensagem'])) {
+    $mensagem = $_SESSION['mensagem'];
+    unset($_SESSION['mensagem']);
+}
+?>
+
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Line Up</title>
+
+  <!-- CSS principal -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Favicon -->
+  <link rel="icon" href="imagens/logo psd primaria.png" />
+
+  <!-- Fontes Google (opcional) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&display=swap"
+    rel="stylesheet"
+    
+  />
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+</head>
+
+<body>
+
+  <!-- ==============================
+       CABEÇALHO / NAVEGAÇÃO
+       ============================== -->
+  <!-- ==============================
+     CABEÇALHO / NAVEGAÇÃO (RESPONSIVO)
+     ============================== -->
+<div class="interface">
+
+  <!-- LOGO -->
+  <div class="logo">
+    <a href="#">
+      <img src="imagens/logo psd primaria.png" alt="Logo da empresa" />
+    </a>
+  </div>
+
+  <!-- BOTÃO HAMBÚRGUER (aparece no mobile) -->
+  <button class="hamburger" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">☰</button>
+
+  <!-- MENU -->
+  <nav id="menu" class="menu" aria-label="Navegação principal">
+    <ul>
+      <li><a href="#home">INICIO</a></li>
+      <li><a href="#quem-somos">QUEM SOMOS</a></li>
+      <li><a href="#projetos">PROJETOS</a></li>
+      <li><a href="#contato">CONTATO</a></li>
+    </ul>
+  </nav>
+
+  <!-- CTA (Orçamento) -->
+  <div class="contato">
+    <a href="#orcamento" class="button">Orçamento</a>
+  </div>
+
+</div>
+<!-- /interface -->
+
+  <!-- /interface -->
+
+  <!-- ==============================
+       HERO (como no exemplo desejado)
+       ============================== -->
+  <section class="hero" id="home">
+  <div class="hero-inner">
+    <h1 class="hero-title">
+   <span>LINE UP DESIGN</span>
+</h1>
+    <div class="role">
+  <span class="blue-basic">Criamos sites modernos que conquistam clientes 🚀</span>
+</div>
+    <p class="hero-desc slide-in-right">
+      Seu negócio merece um visual novo e profissional. Na <strong>Line Up Design</strong>, 
+      transformamos ideias em experiências digitais únicas que geram resultados reais — sites rápidos, responsivos e acessíveis, com SEO de base, identidade visual consistente e foco em conversão. Cuidamos de tudo, do design ao código, da publicação ao suporte contínuo, para sua marca ser encontrada, lembrada e escolhida.
+    </p>
+  </div>
+
+  <div class="imagem slide-in-bottom">
+    <img src="imagens/pexels-danny-meneses-340146-943096.jpg" alt="Parceria de negócios" />
+  </div>
+</section>
+
+<br>
+<br>
+<br>
+<!--QUEM SOMOS-->
+<section class="quem-somos" id="quem-somos">
+  <div class="container">
+    <h2 class="section-title">QUEM SOMOS</h2>
+
+    <div class="quem-somos-content">
+      <div class="texto">
+        <p>
+          A <strong>Line Up Design</strong> nasceu oficialmente em <strong>2025</strong>, 
+          com o propósito de unir design criativo e tecnologia para oferecer soluções 
+          completas em presença digital. Nosso objetivo é transformar ideias em 
+          experiências visuais que fortalecem marcas e conquistam clientes.
+        </p>
+
+        <p>
+          À frente da Line Up Design está <strong>Recier Júnior</strong>, que iniciou sua trajetória 
+          em <strong>2017</strong> atuando como <em>designer gráfico</em>. 
+          Posterior, ingressou na <em>Faculdade de Análise e Desenvolvimento de Sistemas</em>, 
+          ampliando sua formação técnica com cursos complementares. Atualmente, cursa 
+          <strong>Web Developer Full Stack em Faro, Portugal</strong>, aprofundando seus 
+          conhecimentos em desenvolvimento e tecnologia.
+        </p>
+<br>
+        <h3 class="oque-fazemos">O que fazemos:</h3>
+
+<div class="servicos">
+  <div class="servico-item">
+    <div class="servico-icone"><i class="fa-solid fa-globe"></i></div>
+    <div class="servico-texto">
+      <h4>Web</h4>
+      <p>Portfólios digitais e websites institucionais.</p>
+    </div>
+  </div>
+
+  <div class="servico-item">
+    <div class="servico-icone"><i class="fa-solid fa-palette"></i></div>
+    <div class="servico-texto">
+      <h4>Design Gráfico</h4>
+      <p>Identidade visual, logotipos, cartões de visita, cardápios e materiais com QR Codes.</p>
+    </div>
+  </div>
+
+  <div class="servico-item">
+    <div class="servico-icone"><i class="fa-brands fa-instagram"></i></div>
+    <div class="servico-texto">
+      <h4>Redes Sociais</h4>
+      <p>Artes criativas que fortalecem a comunicação da sua marca. Cada projeto é único!</p>
+    </div>
+  </div>
+</div>
+
+      
+    </div>
+    <div class="imagem">
+        <img src="imagens/reicer foto.png" alt="Foto de Recier Júnior, fundador da Line Up Design" />
+      </div>
+  </div>
+</section>
+
+
+<br>
+<br>
+<br>
+
+
+
+
+
+<!-- PROJETOS -->
+<section id="projetos">
+  <div class="projetos-header">
+    <h2 class="title-projetos">PROJETOS</h2>
+    <p class="desc-projetos">Confira alguns dos nossos trabalhos em desenvolvimento:</p>
+  </div>
+
+  <div class="projetos">
+    <div class="campo-projeto">Em breve</div>
+    <div class="campo-projeto">Em breve</div>
+    <div class="campo-projeto">Em breve</div>
+  </div>
+</section>
+
+<!-- contato-->
+<section id="contato" class="secao-contatos">
+  <h2>ENTRE EM CONTATO:</h2>
+  <p>Nos siga ou fale diretamente pelos canais abaixo:</p>
+
+  <div class="contatos-botoes">
+    <a class="contato-item" href="https://wa.me/351193136747?text=Ol%C3%A1%2C%20gostaria%20de%20conhecer%20seus%20servi%C3%A7os" target="_blank" rel="noopener">
+      <i class="fab fa-whatsapp"></i>
+      <span>WhatsApp</span>
+    </a>
+
+    <a class="contato-item" href="mailto:recierju@hotmail.com">
+      <i class="fas fa-envelope"></i>
+      <span>E-mail</span>
+    </a>
+
+    <a class="contato-item" href="https://www.instagram.com/lineup_design_visual/" target="_blank" rel="noopener">
+      <i class="fab fa-instagram"></i>
+      <span>Instagram</span>
+    </a>
+  </div>
+</section>
+
+
+
+
+<!--final contato
+
+-->
+<br>
+<br>
+<br>
+<br>
+<br>
+
+<!--orçamento-->
+<section id="orcamento" class="orcamento">
+  <h2>SOLICITE UM ORÇAMENTO:</h2>
+  <p>Preencha os campos abaixo e retornaremos com uma proposta personalizada.</p>
+
+  <form action="formulario-lineup.php" method="post" class="form-orcamento" id="orcamentoForm">
+    <label for="nome">Nome:</label>
+    <input type="text" id="nome" name="nome" required>
+
+    <label for="email">E-mail:</label>
+    <input type="email" id="email" name="email" required>
+
+    <label for="telefone">Telefone:</label>
+    <input type="text" id="telefone" name="telefone" placeholder="(+351) 999 999 999">
+
+    <label for="servico">Serviço desejado:</label>
+    <select id="servico" name="servico" required>
+      <option value="" disabled selected>Selecione...</option>
+      <option value="Desenvolvimento de Site">Desenvolvimento de Site</option>
+      <option value="Design Gráfico">Design Gráfico</option>
+      <option value="Outro">Outro</option>
+    </select>
+
+    <label for="detalhes">Detalhes do projeto:</label>
+    <textarea id="detalhes" name="detalhes" rows="5" required></textarea>
+
+    <button type="submit" name="submit">Enviar Solicitação</button>
+
+  <!-- mensagem aparece aqui -->
+    <?= $mensagem ?>
+  </form>
+</section>
+
+<!--final orçamento-->
+
+
+<footer class="site-footer">
+  <p>&copy; 2025 Line Up Design. Todos os direitos reservados.</p>
+  
+</footer>
+
+<script src="script.js" defer></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
